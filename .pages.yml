@@ -1,14 +1,79 @@
-filename: "{primary}.json"
+# Alaybeyoğlu Hukuk Bürosu – Pages CMS
 
-view:
-  primary: title
-  fields:
-    - title
-    - date
-    - category
-    - published
-  sort:
-    - date
-  default:
-    sort: date
-    order: desc
+media:
+  input: assets/uploads
+  output: /assets/uploads
+
+content:
+  - name: makaleler
+    label: Makaleler
+    type: collection
+    path: content/makaleler
+    format: json
+    filename: "{primary}.json"
+
+    view:
+      primary: title
+      fields:
+        - title
+        - date
+        - category
+        - published
+      sort:
+        - date
+      default:
+        sort: date
+        order: desc
+
+    fields:
+      - name: title
+        label: Makale başlığı
+        type: string
+        required: true
+
+      - name: date
+        label: Yayın tarihi
+        type: date
+        required: true
+
+      - name: category
+        label: Kategori
+        type: select
+        required: true
+        options:
+          values:
+            - İş Hukuku
+            - Aile Hukuku
+            - Miras Hukuku
+            - Gayrimenkul Hukuku
+            - Borçlar Hukuku
+            - İcra ve İflas Hukuku
+            - Şirketler Hukuku
+            - Ceza Hukuku
+            - Mevzuat Güncellemeleri
+            - Genel
+
+      - name: author
+        label: Yazar
+        type: string
+        required: true
+
+      - name: summary
+        label: Kısa özet
+        type: text
+        required: true
+
+      - name: published
+        label: Yayımla
+        type: boolean
+        default: false
+
+      - name: body
+        label: Makale metni
+        type: rich-text
+        required: true
+
+  - name: site
+    label: Büro bilgileri
+    type: file
+    path: content/site.json
